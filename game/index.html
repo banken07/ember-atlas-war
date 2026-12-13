@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER ATLAS III — War of the Cartographers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><h1>EMBER ATLAS III</h1><p>War of the Cartographers</p></div>
+  <div class="district"><h2 id="districtName">District I</h2><p id="objective">Chart the ash</p></div>
+  <div class="hud">
+    <div class="hudbox"><span>TIME</span><strong id="hudTime">0:00</strong></div>
+    <div class="hudbox"><span>MOVES</span><strong id="hudMoves">0</strong></div>
+    <div class="hudbox"><span>SCORE</span><strong id="hudScore" class="teal">0</strong></div>
+  </div>
+</header>
+<main>
+  <section class="boardWrap">
+    <canvas id="board" width="856" height="700"></canvas>
+    <div id="banner" class="banner hidden"></div>
+    <div id="overlay" class="overlay hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+  </section>
+  <aside>
+    <div class="panel chartPanel">
+      <div class="panelHead"><span>THE ATLAS CHART</span><span id="chartPct">0% charted</span></div>
+      <canvas id="chart" width="342" height="72"></canvas>
+      <p class="chartNote">Teal trail = Sable · violet trail = Vex, your rivals.</p>
+    </div>
+    <div class="panel">
+      <div class="panelHead"><span>THE RACE</span><span id="raceNote">neck and neck</span></div>
+      <div class="raceRow"><span class="raceName you">You</span><div class="bar"><i id="raceYou"></i></div><b id="raceYouPct">0%</b></div>
+      <div class="raceRow"><span class="raceName sable">Sable</span><div class="bar"><i id="raceSable" class="sableBar"></i></div><b id="raceSablePct">0%</b></div>
+      <div class="raceRow"><span class="raceName vex">Vex</span><div class="bar"><i id="raceVex" class="vexBar"></i></div><b id="raceVexPct">0%</b></div>
+    </div>
+    <div class="panel expedition">
+      <div class="panelHead"><span>THE EXPEDITION</span><span id="parInfo">par 0 moves</span></div>
+      <div class="oilRow"><span>Lantern oil</span><div class="bar oil"><i id="oilBar"></i></div><b id="oilNum">100</b></div>
+      <p id="statKeys"></p>
+      <p id="statEmbers"></p>
+      <p id="statHearts"></p>
+      <p id="scoreBreak" class="break"></p>
+      <p id="statMeta"></p>
+      <div class="msg" id="message">Chart the ash, cartographer.</div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="pickers">
+        <div><label>Faction</label><div class="btnRow" id="factionRow"></div></div>
+        <div><label>Difficulty</label><div class="btnRow" id="diffRow"></div></div>
+        <div><label>Algorithm</label><div class="btnRow" id="algoRow"></div></div>
+      </div>
+      <p class="keys">WASD / arrows step · click a neighbouring cell · 1–4 use item<br>
+      H hint · F feats · U upgrades · E editor · Space strike boss · P pause · R restart · N next</p>
+      <div class="btnGrid">
+        <button id="btnHint">Hint</button><button id="btnFeats">Feats</button>
+        <button id="btnUpgrades">Upgrades</button><button id="btnEditor">Editor</button>
+        <button id="btnRestart">Restart</button><button id="btnNext">Next district</button>
+        <button id="btnDaily">Daily seed</button><button id="btnEndless">Endless</button>
+        <button id="btnCampaign">Campaign</button><button id="btnGhost">Ghost: on</button>
+      </div>
+    </div>
+    <div class="panel quests">
+      <div class="panelHead"><span>DISTRICT QUESTS</span><span id="questCount">0/48 done</span></div>
+      <ul id="questList"></ul>
+    </div>
+  </aside>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
